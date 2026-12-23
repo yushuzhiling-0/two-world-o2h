@@ -1,0 +1,211 @@
+\section{A nonlinear comparison from two orthogonal directions}\label{sec:plane}
+
+We now use the geometry of a single success event. We first bound the
+loss in the direction of its normalized projection. A balanced choice
+of event then turns this estimate into a second bound on the two-world
+gap.
+
+\subsection{A weighted estimate on a plane}
+
+Let $\nu,\zeta$ be orthonormal vectors. Let $\mathcal K_j$ be products
+as in \eqref{eq:support}, with support projections $\mathcal E_j$.
+Assume that for all complex $\alpha,\beta$,
+\begin{equation}\label{eq:compression}
+ \|\mathcal E_j(\alpha\nu+\beta\zeta)\|^2
+ \le u_j|\alpha|^2+v_j|\beta|^2 .
+\end{equation}
+Here $u_j,v_j$ are nonnegative numbers. The condition holds with the
+two squared projection norms when the projected vectors are orthogonal.
+It also holds with $u_j=v_j=g_j$ if the compression of $\mathcal E_j$
+to this plane is bounded by $g_jI$. Bounding the two diagonal entries
+alone would miss the off-diagonal term.
+
+\begin{lemma}[Angular estimate]\label{lem:angular}
+Take any partition $0=\xi_0<\xi_1<\cdots<\xi_q=\theta\le\pi/2$.
+Put $\delta_j=\xi_j-\xi_{j-1}$, $\beta_j=(\xi_j+\xi_{j-1})/2$,
+$y_j=\|(I-\mathcal K_j)\nu\|$, and $d=(I-\mathcal K_q)\nu$.
+Under \eqref{eq:compression},
+\begin{equation}\label{eq:angular}
+ \cot\theta\,y_q^2+2\Rea\langle\zeta,d\rangle
+ \le 2\sum_{j=1}^q\cot(\delta_j/2)
+           (u_j\cos^2\beta_j+v_j\sin^2\beta_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $d_j=(\mathcal K_{j-1}-\mathcal K_j)\nu$, $a=y_{j-1}$,
+$b=y_j$, $\Delta=b-a$. Then
+\[
+ \mathcal E_jd_j=d_j,\quad \|d_j\|\le a+b,\quad
+ \Rea\langle\nu,d_j\rangle=(b^2-a^2)/2.
+\]
+By duality, \eqref{eq:compression} implies
+\[
+ \frac{|\langle\nu,d_j\rangle|^2}{u_j}
+ +\frac{|\langle\zeta,d_j\rangle|^2}{v_j}\le\|d_j\|^2 .
+\]
+Indeed the operator with columns $\mathcal E_j\nu/\sqrt{u_j}$ and
+$\mathcal E_j\zeta/\sqrt{v_j}$ is a contraction, as is its adjoint.
+Zero denominators follow by increasing both bounds by a positive
+quantity and taking a limit. For positive bounds this gives
+\[
+ 2\Rea\langle\zeta,d_j\rangle\le(a+b)Z,\qquad
+ Z=2\sqrt{v_j}\sqrt{1-\Delta^2/(4u_j)} .
+\]
+When $a+b=0$ the increment vanishes. In all cases
+$|\Delta|\le2\sqrt{u_j}$ by the reverse triangle inequality applied
+after undoing the last unitary.
+
+Let $r_i=\cot\xi_i$. With $\Delta$ fixed, maximizing the following
+quadratic over $(a+b)/2$ gives
+\begin{equation}\label{eq:quadratic}
+ r_jb^2-r_{j-1}a^2+(a+b)Z
+ \le
+ \frac{r_{j-1}r_j\Delta^2+(r_{j-1}+r_j)\Delta Z+Z^2}
+      {r_{j-1}-r_j}.
+\end{equation}
+For $j=1$ set $a=0$ and take $r_0\to\infty$. On substituting the
+cotangents the matrix on the right becomes
+\[
+ \frac{1}{\sin\delta_j}
+ \begin{pmatrix}
+ \cos\xi_{j-1}\cos\xi_j & \tfrac12\sin(\xi_{j-1}+\xi_j)\\
+ \tfrac12\sin(\xi_{j-1}+\xi_j)& \sin\xi_{j-1}\sin\xi_j
+ \end{pmatrix}.
+\]
+Its positive eigenvalue is $\tfrac12\cot(\delta_j/2)$ in the
+direction $(\cos\beta_j,\sin\beta_j)$, and the other eigenvalue is
+$-\tfrac12\tan(\delta_j/2)$. Drop the negative term. Since
+$\Delta^2/u_j+Z^2/v_j=4$, Cauchy--Schwarz bounds the remaining
+square by $4(u_j\cos^2\beta_j+v_j\sin^2\beta_j)$. Summing
+\eqref{eq:quadratic} telescopes the terms in $y_j^2$.
+\end{proof}
+
+\paragraph{Classical special cases.}
+For $u_j=v_j=g_j$, the scalar step also follows from the discrete
+Dirichlet Wirtinger inequality of Izmestiev \cite[Thm.~6]{izm}.
+Apply it to $0,y_1,\ldots,y_q,0$ with successive angles
+$\delta_1,\ldots,\delta_q,\pi-\theta$. In the local notation of the
+proof, this yields
+\[
+ \cot\theta\,y_q^2\le
+ \tfrac12\sum_j
+ \left(\cot(\delta_j/2)\Delta_j^2
+       -\tan(\delta_j/2)(y_j+y_{j-1})^2\right).
+\]
+Add $\sum_j(y_j+y_{j-1})Z_j$, complete the square and use
+$\Delta_j^2+Z_j^2=4g_j$. This gives \eqref{eq:angular} in that case.
+For equal increments an equivalent scalar estimate follows from the
+cotangent spectrum in \cite[Lem.~2.1]{cotangent}. In particular,
+$C_q=2q\|M_{2q}\|$ for the upper triangular matrix with diagonal one
+and all strictly upper entries two \cite[Thm.~2]{davies}.
+The two distinct coefficients in \eqref{eq:angular} let us charge the
+forward and reflected probabilities separately.
+
+\subsection{A balanced error event}
+
+In the setting of Theorem~\ref{thm:sharp} take the orthogonal direct sum
+of the two circuits. Use the following input, error projection and
+second vector in reference coordinates,
+\[
+ \nu=(v,v)/\sqrt2,\qquad
+ \mathcal M=M\oplus(I-M),\qquad
+ \zeta=(2\mathcal M-I)\nu=(w,-w)/\sqrt2 .
+\]
+Either orientation of the test is allowed. Put
+$\mathcal K_j=K_j^+\oplus K_j^-$ and $\mathcal E_j=E_j\oplus E_j$.
+The projected directions are orthogonal because their inner products
+cancel between the two summands. Thus \eqref{eq:compression} holds
+with $u_j=p_j$ and $v_j=t_j$. Define
+\begin{equation}\label{eq:hc}
+ \beta_j=(j-\tfrac12)\frac{\pi}{4q},\qquad
+ h_C=\frac{1}{q}\sum_{j=1}^q(p_j\cos^2\beta_j+t_j\sin^2\beta_j),\qquad
+ \Phi(z)=1-[1-z/2]_+^2\quad(z\ge0).
+\end{equation}
+
+\begin{theorem}[Balanced comparison]\label{thm:balanced}
+For either orientation,
+\begin{equation}\label{eq:linearized}
+ 2\Rea\langle\nu+\zeta,(I-\mathcal K_q)\nu\rangle\le C_qh_C .
+\end{equation}
+The raw gap satisfies
+\begin{equation}\label{eq:balanced}
+ D\le\Phi(C_qh_C).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use equal increments and $\theta=\pi/4$ in Lemma~\ref{lem:angular}.
+Since $y_q^2=2\Rea\langle\nu,(I-\mathcal K_q)\nu\rangle$,
+this gives \eqref{eq:linearized}. Choose the orientation for which
+the error probability is $(1-D)/2$. The unit vector
+$(\nu+\zeta)/\sqrt2$ is in the range of $\mathcal M$. Projecting onto
+it gives
+\[
+ (1-D)/2=\|\mathcal M\mathcal K_q\nu\|^2
+ \ge \tfrac12[1-C_qh_C/2]_+^2 .
+\]
+Rearranging proves the claim.
+\end{proof}
+
+The function $\Phi$ is nondecreasing and concave.
+Consequently $\Phi(C_q\,\mathbb E h_C)$ bounds the gap after averaging.
+For a common budget $g$, the two estimates can be combined as
+$\min\{L_qg,\Phi(C_qg)\}$. Their weights generally differ.
+Neither proof licenses substituting $L_q$ for $C_q$ inside $\Phi$.
+
+\subsection{One-sided success probabilities}\label{sec:rare}
+
+Square-root comparisons already appear in \cite[Thm.~3]{ahu}.
+Their usefulness for small probabilities is discussed by
+Jaeger \cite[p.~5]{jaeger} and Kudinov \cite[Sec.~5.4]{kudinov}.
+For example, in the sparse setting of \cite[Eq.~(35)]{agawa}, the
+bound $\|\mathbb E d\|\le2q^2g$ on a mean displacement immediately
+implies $\sqrt P\ge[\sqrt p-2q^2g]_+$ for a fixed reference vector
+and test, by projection and Jensen's inequality. Here $P$ averages the
+altered success probability. For a balanced error event under the same
+sparsity hypothesis, fix the orientation after averaging. The raw gap
+of the averaged experiments then satisfies
+$D_{\rm av}\le 1-[1-2\sqrt2\,q^2g]_+^2$. Thus even this direct consequence has
+linear coefficient $4\sqrt2\,q^2$, below the $8q^2$ from separate
+trace-distance estimates. The following estimate uses the angle of the
+event to refine the loss.
+
+Let $\mathcal M$ now be any fixed projection and write
+$p=\|\mathcal M\nu\|^2$, $P=\|\mathcal M\mathcal K_q\nu\|^2$.
+For $0<p<1$ define $\theta=\arccos\sqrt p$ and the unit vector
+$\zeta\perp\nu$ by
+\[
+ \mathcal M\nu/\sqrt p=\cos\theta\,\nu+\sin\theta\,\zeta .
+\]
+Suppose \eqref{eq:compression} holds with $u_j=v_j=g_j$ on this plane.
+
+\begin{corollary}\label{cor:onesided}
+For every positive partition of $\theta$ into $q$ angles $\delta_j$,
+\begin{equation}\label{eq:onesided}
+ \sqrt P\ge
+ \left[\sqrt p-\sin\theta\sum_j g_j\cot(\delta_j/2)\right]_+ .
+\end{equation}
+If $g_j\le g$, a form convenient for solving for $p$ is
+\begin{equation}\label{eq:rare}
+ (1-2q^2g)\sqrt p\le\sqrt P+qg\cot\frac{\pi}{4q}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The real overlap lost along $\mathcal M\nu/\sqrt p$ is
+$\cos\theta\,y_q^2/2+\sin\theta\,\Rea\langle\zeta,d\rangle$.
+Multiplying \eqref{eq:angular} by $\sin\theta/2$ proves
+\eqref{eq:onesided}. For \eqref{eq:rare}, apply the lemma to the
+same plane with a new partition ending at $\pi/2$ and equal increments.
+This bounds $\Rea\langle\zeta,d\rangle$ by $qg\cot(\pi/(4q))$.
+Separately $y_q\le 2q\sqrt g$ by the increment bound on $y_j$.
+Insert both estimates into the overlap formula and use
+$\sin\theta\le1$.
+\end{proof}
+
+At $p=0$ the latter inequality is trivial. At $p=1$ the radial
+estimate alone suffices if $\|\mathcal E_j\nu\|^2\le g$. For a uniform
+budget, equal angles in \eqref{eq:onesided} give a loss in square-root
+probability of $qg\sin\theta\cot(\theta/(2q))$. In particular the
+additive term in \eqref{eq:rare} is paid before squaring.

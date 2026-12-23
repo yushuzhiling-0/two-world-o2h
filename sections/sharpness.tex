@@ -1,0 +1,161 @@
+\section{Sharpness for each number of layers}\label{sec:sharpness}
+
+The maximization in Section~\ref{sec:upper} treats the lengths as
+independent scalar variables. A matching family must realize their
+joint evolution, use one address decomposition for both signs, and keep
+the scored label hidden from the reference. We verify all three
+conditions.
+
+\paragraph{Reference and addresses.}
+Fix $q$. In this section abbreviate $A_j^*,B_j^*$ to $A_j,B_j$.
+Let $N\ge2$, $g=1/N$, and let $s$ be uniform on $\{1,\ldots,N\}$.
+In $\mathbb R^N$ let $\xi_s$ be the $s$th standard basis vector,
+$u=N^{-1/2}\sum_s\xi_s$, and
+$\eta_s=(\xi_s-\sqrt g\,u)/\sqrt{1-g}$. Thus $\eta_s$ is a unit
+vector orthogonal to $u$. On $\mathbb R^N\otimes\mathbb R^2$ take
+\[
+ v=u\otimes e_1,\qquad S=(2uu^{\mathsf T}-I)\otimes X,\qquad
+ M=(I+S)/2,\qquad w=u\otimes e_2 ,
+\]
+where $X$ interchanges the two standard basis vectors $e_1,e_2$.
+Here $S$ is a symmetric involution and $w=Sv$. All reference layers
+are identities. Write $\epsilon_j=(-1)^{j-1}$ and set
+\[
+ z_{s,j}=\epsilon_j\sqrt g\,u+\sqrt{1-g}\,\eta_s,\qquad
+ E_{s,j}=z_{s,j}z_{s,j}^{\mathsf T}\otimes I_2 .
+\]
+For each $j$, the vectors $z_{s,j}$ form a basis obtained from the
+standard basis by the same orthogonal map $I+(\epsilon_j-1)uu^{\mathsf T}$.
+The verifier scores just the address $s$ in this basis. Both scores in
+\eqref{eq:hits} equal $g$ at every layer. The basis, input, test and
+reference operations are independent of the hidden choice of $s$.
+Any procedure restricted to this information and reporting a single
+time and address therefore succeeds with probability at most $g$.
+
+\paragraph{Response rotations.}
+For $\gamma_j=x+(j-1)\omega$, equation~\eqref{eq:radii} implies
+\begin{equation}\label{eq:balance-radii}
+ (1-A_j)^2+B_j^2
+  =(1+A_{j-1})^2+B_{j-1}^2
+  =\frac{4\sin^2\gamma_j}{\sin^2\omega}.
+\end{equation}
+For example, the first numerator after multiplication by $\sin^2\omega$
+is $2-2\cos(s_j-\omega)$. The previous length gives
+$2-2\cos(s_{j-1}+\omega)$ for $j>1$. At $j=1$ the previous length
+is one by $2\sin x=\sin\omega$. For $\sigma\in\{1,-1\}$ put
+$c_j^\sigma=A_je_1+\sigma B_je_2$. By \eqref{eq:balance-radii} a
+plane rotation $O_j^\sigma$ maps $e_1+c_{j-1}^\sigma$ to
+$e_1-c_j^\sigma$. Use the altered layer
+\[
+ U_{s,j}^\sigma=I+z_{s,j}z_{s,j}^{\mathsf T}\otimes(O_j^\sigma-I_2).
+\]
+This is an orthogonal transformation, supported relative to the
+identity on exactly the designated block. Both worlds use the same
+$s$ and the same test.
+
+\paragraph{Evaluation to first order.}
+For a fixed label suppress $s$ in $K_j^\sigma$ and write
+$x_j^\sigma=(I-K_j^\sigma)v$. The first tensor factor stays in the
+span of $u,\eta_s$. We claim
+\begin{equation}\label{eq:expansion}
+\begin{split}
+ x_j^\sigma={}&\eta_s\otimes
+  \left(\epsilon_j\sqrt g\,c_j^\sigma+O_q(g^{3/2})\right)\\
+ &+u\otimes\left(g\sum_{i=1}^j(c_{i-1}^\sigma+c_i^\sigma)+O_q(g^2)\right).
+\end{split}
+\end{equation}
+At step $j$, contracting $v-x_{j-1}^\sigma$ with $z_{s,j}$ gives
+$\epsilon_j\sqrt g\,(e_1+c_{j-1}^\sigma)+O_q(g^{3/2})$. For $j=1$
+this follows from $c_0^\sigma=0$. At later steps it follows from
+$\epsilon_{j-1}=-\epsilon_j$ and the previous expansion. Apply
+$I_2-O_j^\sigma$ to this contraction and tensor on the left with
+$z_{s,j}$ to obtain the increment of $x_j^\sigma$. The identity
+\[
+ (I_2-O_j^\sigma)(e_1+c_{j-1}^\sigma)=c_{j-1}^\sigma+c_j^\sigma
+\]
+gives \eqref{eq:expansion}, including the extra factor $\sqrt g$ in
+the remainder along $u$.
+
+The action of $S$ on the response coordinate is $X$ along $u$ and
+$-X$ along $\eta_s$. In \eqref{eq:exact} the first inner product is
+$g\sum_j(B_{j-1}+B_j)+O_q(g^2)$ and the second is
+$-gA_qB_q+O_q(g^2)$. Consequently
+\begin{equation}\label{eq:lower}
+ D=2g\left(\sum_{j=1}^q(B_{j-1}+B_j)+A_qB_q\right)+O_q(g^2)
+   =L_qg+O_q(g^2).
+\end{equation}
+For the last equality, expanding \eqref{eq:balance-radii} shows that
+every scalar constraint \eqref{eq:constraint} at unit scores is tight.
+The chosen lengths maximize every completed square. Hence the scalar
+objective in parentheses, multiplied by two, equals $F=L_q$.
+
+Permuting address labels preserves the two acceptance probabilities
+individually. Thus averaging over $s$ preserves their signed difference.
+Letting $N$ tend to infinity with $q$ fixed proves sharpness in
+Theorem~\ref{thm:sharp}. Only after this limit do we let $q$ grow. No
+uniform estimate of the remainder in $q$ is needed. The result concerns
+a linear coefficient and leaves open the exact envelope at fixed
+positive $g$.
+
+\subsection{A strict improvement for standard XOR queries}\label{sec:xor}
+
+The first layer separates the model of Section~\ref{sec:model} from
+the usual XOR interface. We give a strict bound for each finite $q$.
+The budget in this statement bounds every branch separately.
+
+\begin{proposition}\label{prop:xor}
+Suppose $U_1^+$ and $U_1^-$ are commuting involutions. This holds
+when the three first-layer oracles are standard XOR queries in the
+same address and response registers. Suppose also that each forward
+and reflected branch has expected score at most $g$. Set
+\[
+ c=\cos(x+\omega),\qquad
+ \kappa_q=\begin{cases}
+ \lambda_1-1 & q=1,\\
+ \lambda_1-\lambda_2 & q>1 .
+ \end{cases}
+\]
+With the minimizing multipliers of Section~\ref{sec:upper}, the
+average absolute gap satisfies
+\[
+ \mathbb E D\le
+ \left(L_q-\frac{\kappa_q}{3}
+       \big(\sqrt{4+2c(1-c)}-2\big)^2\right)g .
+\]
+The coefficient is strictly smaller than $L_q$.
+\end{proposition}
+
+\begin{proof}
+XOR translations commute and square to the identity. Taking the
+relative translations and conjugating by the same prefix preserves
+both properties. In the joint eigenspaces of $U_1^+,U_1^-$, the
+contribution to $A_1^2+3B_1^2$ per unit of squared input norm is zero
+on $(+,+)$ and four on each of $(-,-),(+,-),(-,+)$. All three
+nontrivial eigenspaces are in the range of $E_1$, so
+$A_1^2+3B_1^2\le4p_1$.
+
+For $g>0$ set $\bar A_j=(\mathbb E A_j^2/g)^{1/2}$ and similarly
+define $\bar B_j$. Average \eqref{eq:constraint} and
+\eqref{eq:objective}, divide by $g$ and apply Cauchy--Schwarz to
+each product. The resulting scalar inequalities for the barred
+lengths have unit scores and objective $\mathbb E D/g$.
+Additionally $\bar A_1^2+3\bar B_1^2\le4$. Completing the squares as
+in Section~\ref{sec:upper}, while retaining the loss from the first
+pair, gives
+\[
+ \mathbb E D/g \le L_q-\kappa_q
+ \|(\bar A_1,\bar B_1)-(A_1^*,B_1^*)\|^2 .
+\]
+For $q=1$ this uses the smaller eigenvalue of the positive terminal
+quadratic form. Equation~\eqref{eq:radii} and $2\sin x=\sin\omega$
+give $A_1^*=1+c$ and $B_1^*=\sin(x+\omega)$, hence
+$(A_1^*)^2+3(B_1^*)^2=4+2c(1-c)$. The norm of
+$\operatorname{diag}(1,\sqrt3)$ is $\sqrt3$. Applying the reverse
+triangle inequality after this diagonal map gives the claimed loss.
+Here $0<x+\omega<\pi/2$, so $0<c<1$. If $g=0$ the conclusion
+follows from \eqref{eq:common}.
+\end{proof}
+
+This proof uses only the first layer. It does not determine the
+optimal coefficient for XOR queries or give an asymptotic separation
+after division by $q^2$.

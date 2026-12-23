@@ -1,0 +1,169 @@
+\section{Switching random tables and comparing rare events}\label{sec:switch}
+
+\subsection{Independently sampled entries}
+
+At address $x$ let two random tables have respective entry distributions
+$P_x$ and $Q_x$ on a finite alphabet. In each table the entries are
+independent across addresses. The table is sampled once and retained,
+so repeated queries are consistent. The initial state is independent
+of the table coins, and the algorithm accesses the entries through
+the same address-preserving interface in each experiment. At address
+$x$ the response block depends on the table only through its entry at $x$.
+
+\begin{proposition}\label{prop:switch}
+If $0\le\varepsilon\le1$ and $\operatorname{TV}(P_x,Q_x)\le\varepsilon$ for every $x$, the
+averaged output states after $q\ge1$ serial queries satisfy
+\[
+ \tfrac12\|\rho_P-\rho_Q\|_1
+ \le B_q(\varepsilon)
+ \le\min\{1,(16/\pi)q^2\varepsilon\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\varepsilon_x=\operatorname{TV}(P_x,Q_x)$ and normalize the
+common mass $\min\{P_x(y),Q_x(y)\}$ to a distribution $A_x$.
+Normalizing each residual gives $R_x,T_x$ with
+\[
+ P_x=(1-\varepsilon_x)A_x+\varepsilon_xR_x,\qquad
+ Q_x=(1-\varepsilon_x)A_x+\varepsilon_xT_x .
+\]
+Choose arbitrary distributions for terms of weight zero. Independently
+sample three tables with these entry laws and a table of independent
+Bernoulli flags of means $\varepsilon_x$. The reference uses $A$.
+At the flagged entries the two other tables use $R$ and $T$,
+respectively. Conditional on the three value tables each reference
+branch has expected hit probability at most $\varepsilon$, since
+its measured address is independent of the flags. Apply
+\eqref{eq:common} and \eqref{eq:balanced} to a common test on the
+averaged outputs, then maximize over tests.
+\end{proof}
+
+In the identically distributed setting, Beckmann and Majenz
+\cite[Thm.~3]{bm} give $8q\,d_{\rm H}(P,Q)\le8q\sqrt{\varepsilon}$,
+where $d_{\rm H}^2=1-\sum_y\sqrt{P(y)Q(y)}$. One can take the minimum
+with their Hellinger estimate. The dependence on total variation alone
+already becomes linear by applying \cite[Lem.~8.1]{agawa} twice to this
+coupling, giving $8q^2\varepsilon$. The joint comparison improves the
+coefficient. For instance, at $q=2^{20}$ and $\varepsilon=2^{-110}$,
+the total-variation relaxation gives $2^{-32}$, the two separate
+applications give $2^{-67}$, and $(16/\pi)q^2\varepsilon$ is about
+$2^{-67.65}$. These numbers refer only to the table switch.
+
+\paragraph{A polynomial comparison for independent flags.}
+For these tables a classical polynomial argument also recovers the
+coefficient $C_q$. We include the argument to identify which part of
+the comparison depends on our general theorem. For $\varepsilon>0$,
+replace the flag probabilities by $t\varepsilon_x/\varepsilon$ and
+write $d(t)$ for the signed gap of a fixed test, $0\le t\le1$. Each
+query matrix entry is affine in a Boolean flag once the value tables
+are fixed. Each amplitude has degree at most $q$ and an output
+probability has degree at most $n=2q$. Multilinearizing and averaging
+independent flags preserves this degree bound, as in the polynomial
+method of \cite[Thm.~7.1]{zhandry}. Also $d(0)=0$ and $|d(t)|\le1$.
+
+The endpoint-zero extremal polynomial is related to Schur's estimate
+\cite[Thm.~1(a)]{pierre}. Here is a direct interpolation argument.
+Let $T_n(\cos u)=\cos(nu)$, $a=\cos(\pi/(2n))$ and
+$t_j=(a-\cos(j\pi/n))/(1+a)$ for $1\le j\le n$. Set
+\[
+ H(t)=-T_n(a-(1+a)t)\quad(0\le t\le t_1),\qquad
+ H(t)=1\quad(t_1<t\le1).
+\]
+Interpolate at $0,t_1,\ldots,t_n$. On $(0,t_1)$ the Lagrange basis
+function at $t_j$ has sign $(-1)^{j-1}$. These signs are exactly the
+values of $-T_n(a-(1+a)t)$ at the nodes $t_j$, and that polynomial
+vanishes at zero.
+The triangle inequality thus gives $|d(t)|\le H(t)$ throughout the
+first interval. Beyond that interval the bound is trivial. All roots
+of $T_n'$ are at most $\cos(\pi/n)$, so $T_n'$ is increasing to the
+right of its largest root. Hence $H$ is concave and
+$H'(0)=n\cot(\pi/(4n))=C_q$. We obtain
+\[
+ |d(\varepsilon)|\le\min\{B_q(\varepsilon),H(\varepsilon)\}.
+\]
+The interpolation estimate has the larger initial slope $C_q>L_q$,
+but can be smaller at positive $\varepsilon$. For example, at $q=2$
+and $\varepsilon=0.025$ we get $H(\varepsilon)\simeq0.42971$
+and $B_q(\varepsilon)\simeq0.43955$. The interpolation proof relies on
+independent flags. The general extraction theorem allows correlated
+hidden sets and bounds individual measurement branches.
+
+Independence is sufficient here because it supplies a joint coupling
+with sparse changes conditional on the reference. Marginal closeness
+alone cannot replace this property. Two uniformly random bits can
+be equal in one table and independent in the other. Every individual
+marginal agrees, while a test for equality after two reads has gap
+$1/2$.
+
+\subsection{One-sided changes}
+
+Suppose instead that $Q_x(y)\ge(1-\eta)P_x(y)$ for all $x,y$.
+Use the $P$ table as the reference and independently replace each entry
+with probability $\eta$ using the normalized residual. For a fixed
+binary event, let $p$ and $P$ be its probabilities before and after
+replacement. The projection in \eqref{eq:compression} now has squared
+norm at most $\eta$ on every unit vector in the reference plane.
+Indeed, retain the flags in private registers. Both plane directions
+are formed by reference operations independent of those flags. Taking
+the expectation of each address projection therefore charges at most
+$\eta$ times its squared norm. By \eqref{eq:rare}, for $2q^2\eta<1$,
+\begin{equation}\label{eq:dominance}
+ p\le\left(\frac{\sqrt P+q\eta\cot(\pi/(4q))}
+                        {1-2q^2\eta}\right)^2 .
+\end{equation}
+The numerator includes an additive error even when $P=0$. A small
+total-variation distance does not imply this pointwise dominance
+with small $\eta$.
+
+\paragraph{A fixed blinding rate.}
+Consider the query support used in the blind-unforgeability argument of
+Alagic, Majenz, Russell and Song \cite[Thms.~9--10]{bu}. Fix an
+algorithm making $T\ge1$ queries. Let $S$ contain every message on which
+a query can have nonzero amplitude over the full oracle class, including
+the blinded oracles. Let $p$ be the probability that the original
+algorithm outputs a valid pair with message outside $S$. Let
+$B_\varepsilon$ denote its success probability in the game that
+independently blinds each message with probability $\varepsilon$ and
+requires a valid pair on a blinded message.
+
+First blind only messages in $S$ and let $P$ be the probability of the
+same valid-outside-$S$ event. Extending the mask outside $S$ leaves
+the query evolution unchanged. Conditional on an output outside $S$,
+the additional mask bit there is independent of that output. Thus
+$B_\varepsilon\ge\varepsilon P$. The test for validity outside $S$
+can retain the key privately and ignores the mask. The reference plane
+is independent of the mask as above. Applying \eqref{eq:rare} gives
+\[
+ p\le\left(
+ \frac{\sqrt{B_\varepsilon/\varepsilon}
+        +T\varepsilon\cot(\pi/(4T))}{1-2T^2\varepsilon}
+ \right)^2,\qquad 0<2T^2\varepsilon<1 .
+\]
+The corresponding hybrid estimate in \cite[proof of Thm.~9]{bu} gives
+$p\le B_\varepsilon/\varepsilon+2T\sqrt\varepsilon$.
+This comparison fixes the algorithm and blinding rate. It bounds a
+single event after averaging the mask. The expected distance for
+individual masks in \cite[Thm.~10]{bu} is a different quantity.
+
+\section{Scope and open questions}\label{sec:end}
+
+The first-order coefficient is exact for block-preserving unitary
+layers with a shared reference. Proposition~\ref{prop:xor} gives a strict
+finite-$q$ improvement for standard XOR queries under a common branch
+budget. What is the optimal coefficient in that setting, and does its
+ratio to $q^2$ still converge to $16/\pi$? A second question is
+the exact nonlinear bound at a specified positive hit probability.
+The sharp linear estimate and the balanced comparison arise from
+different relaxations. Their minimum leaves room for a joint analysis.
+Finally, the fresh-label argument uses only an identity on the advice
+input space. It remains to determine whether that weaker hypothesis
+can support the finite-$q$ coefficient $L_q$.
+
+\paragraph{Reproducibility.}
+The accompanying script \texttt{checks/check.py} computes
+Table~\ref{tab:values}, evaluates the orthogonal family without
+asymptotic expansion, and tests the two sets of weights, the angular
+estimate, nonorthogonal advice examples, and the scalar exceptional-event
+estimate. The tests use floating-point arithmetic. The proofs above
+are analytical.

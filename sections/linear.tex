@@ -1,0 +1,162 @@
+\section{Coupling the two displacements}\label{sec:upper}
+
+\subsection{A common quadratic constraint}
+
+Write $x_j^\sigma=(I-K_j^\sigma)v$ for the displacement in each world.
+Separate its common and signed parts,
+\[
+ a_j=\tfrac12(x_j^++x_j^-),\qquad
+ b_j=\tfrac12(x_j^+-x_j^-),\qquad A_j=\|a_j\|,\qquad B_j=\|b_j\|.
+\]
+All four quantities start at zero. By \eqref{eq:support} each increment
+$x_j^\sigma-x_{j-1}^\sigma$ lies in the range of $E_j$. Hence so do the
+increments of $a_j$ and $b_j$. Unitarity gives
+$\|x_j^\sigma\|^2=2\Rea\langle v,x_j^\sigma\rangle$. Averaging and
+applying the parallelogram identity yields
+$A_j^2+B_j^2=2\Rea\langle v,a_j\rangle$. In particular,
+\begin{equation}\label{eq:constraint}
+ A_j^2+B_j^2-A_{j-1}^2-B_{j-1}^2
+ \le 2\sqrt{p_j}(A_j+A_{j-1}).
+\end{equation}
+The two final unit vectors are $v-a_q\mp b_q$. Using $M=(I+S)/2$,
+the identity parts cancel. Thus
+\begin{align}
+ D&=2\left|\Rea\langle w,b_q\rangle-\Rea\langle Sa_q,b_q\rangle\right|
+       \label{eq:exact}\\
+  &\le 2\sum_{j=1}^q\sqrt{t_j}(B_j+B_{j-1})+2A_qB_q .
+       \label{eq:objective}
+\end{align}
+Here we telescoped $b_q$ and projected $w$ onto the support of each
+increment. The term $2A_qB_q$ retains the interaction of the two parts
+at the final test.
+
+\paragraph{Relation to the earlier recursion.}
+The scalar problem \eqref{eq:constraint}--\eqref{eq:objective} is
+already implicit in Steps~1--2 of the proof of
+\cite[Lem.~12.3]{clock}. To check the correspondence, use the
+unmeasured run in the proof of its Theorem~12.2(b). Write
+$P'_j=\sqrt{p_j}$, $T'_j=\sqrt{t_j}$ and denote the note's two vectors
+by $s_j,\tau_j$. Set $P'_0=T'_{q+1}=0$ and
+$A'_j=\|s_j\|+P'_j$, $B'_j=\|\tau_j\|$, with zero initial lengths.
+Its forward error has norm at most $P'_{j-1}+P'_j$. Its parallelogram
+identity therefore gives
+\[
+ (A'_j-P'_j)^2+(B'_j)^2
+ \le (A'_{j-1}+P'_j)^2+(B'_{j-1})^2 .
+\]
+Expanding gives \eqref{eq:constraint} for the primed lengths.
+The backward error has norm at most $T'_j+T'_{j+1}$, and the terminal
+common term has norm at most $A'_q$. Substitution into Step~2 gives
+\eqref{eq:objective} for the same lengths. Our displacement vectors
+give another derivation. The optimization below starts from these two
+scalar inequalities.
+
+\subsection{Maximizing over the lengths}
+
+Choose $\lambda_1>\cdots>\lambda_q>1$. Add to the right side of
+\eqref{eq:objective} the slack in \eqref{eq:constraint} multiplied by
+$\lambda_j$ at each step.
+For $j<q$ the resulting expression contains the following terms in
+$(A_j,B_j)$,
+\[
+ -(\lambda_j-\lambda_{j+1})(A_j^2+B_j^2)
+ +2(\lambda_jP'_j+\lambda_{j+1}P'_{j+1})A_j
+ +2(T'_j+T'_{j+1})B_j .
+\]
+The terminal terms are
+\[
+ -\lambda_q(A_q^2+B_q^2)+2A_qB_q+
+ 2\lambda_qP'_q A_q+2T'_q B_q .
+\]
+The last negative quadratic has eigenvalues $-\lambda_q\pm1$.
+All pairs can therefore be maximized independently. Completing the
+squares gives
+\begin{equation}\label{eq:profile}
+\begin{split}
+D\le{}&\sum_{j<q}
+ \frac{(\lambda_jP'_j+\lambda_{j+1}P'_{j+1})^2+(T'_j+T'_{j+1})^2}
+      {\lambda_j-\lambda_{j+1}}\\
+ &+\frac{\lambda_q^3p_q+2\lambda_qP'_q T'_q+\lambda_q t_q}
+              {\lambda_q^2-1}.
+\end{split}
+\end{equation}
+This formula can be useful when the scores vary strongly with the
+query index. We next optimize the coefficient for a common bound.
+
+\subsection{Solving for the multipliers}
+
+Evaluate the right side of \eqref{eq:profile} at $p_j=t_j=1$ and call
+the value $F$. Put $\lambda_j=\cot\gamma_j$, so
+$0<\gamma_1<\cdots<\gamma_q<\pi/4$. Then
+\begin{align*}
+ F&=\sum_{j<q}\frac{(\lambda_j+\lambda_{j+1})^2+4}
+                         {\lambda_j-\lambda_{j+1}}
+       +\frac{\lambda_q^3+3\lambda_q}{\lambda_q^2-1}\\
+  &=\cot\gamma_1+4\sum_{j<q}\cot(\gamma_{j+1}-\gamma_j)
+        +2\cot(\pi/2-2\gamma_q).
+\end{align*}
+Indeed, each interior fraction equals
+$\lambda_j-\lambda_{j+1}+4\cot(\gamma_{j+1}-\gamma_j)$.
+The positive variables $x=\gamma_1$, $d_j=\gamma_{j+1}-\gamma_j$
+and $z=\pi/2-2\gamma_q$ satisfy $x+\sum_{j<q}d_j+z/2=\pi/4$.
+The cotangent is strictly convex on $(0,\pi/2)$ and diverges at zero.
+At the unique interior minimum the derivatives give
+\[
+ \csc^2 x=4\csc^2 z,\qquad
+ \csc^2 d_j=\csc^2 z\quad(j<q).
+\]
+Consequently $z=\omega$, all $d_j=\omega$, and $2\sin x=\sin\omega$.
+This includes $q=1$, with an empty sum. The minimum is precisely $L_q$.
+
+For comparison, the feasible choice
+$\gamma_j=(j-1/2)\pi/(4q)$ gives
+$F=C_q-(2q-1)\tan(\pi/(8q))$. Since $\cot u<1/u$ on this interval,
+$L_q<C_q<(16/\pi)q^2$. Equation~\eqref{eq:angle} gives
+$\omega\to0$, $x/\omega\to1/2$, and $q\omega\to\pi/4$. Substitution in
+\eqref{eq:constants} proves the claimed limit.
+
+\paragraph{A geometric interpretation.}
+The scalar constants have a classical interpretation in terms of
+cyclic polygons \cite[Thm.~B]{cyclic}. On a circle of radius
+$1/\sin\omega$, take four chords of length one and $4q-2$ chords
+of length two. Their central half-angles are $x$ and $\omega$.
+Equation~\eqref{eq:angle} says that these half-angles sum to $\pi$.
+Each chord of length $\ell$ and central half-angle $\alpha$ contributes
+area $\ell^2\cot\alpha/4$ in its triangle with the center. Thus the
+area is $L_q$. A regular $8q$-gon of unit side has area $C_q$.
+Both have perimeter $8q$. The issue for extraction is to recover
+branch weights and to realize the extremal lengths with a hidden label.
+
+\subsection{Recovering a distribution on the branches}
+
+Fix the minimizing multipliers $\lambda_j=\cot(x+(j-1)\omega)$.
+At unit scores the maximizing lengths for $j<q$ are
+\[
+ (A_j^*,B_j^*)=
+ \frac{(\lambda_j+\lambda_{j+1},2)}{\lambda_j-\lambda_{j+1}},
+ \qquad
+ (A_q^*,B_q^*)=\frac{(\lambda_q^2+1,2\lambda_q)}{\lambda_q^2-1}
+ \quad\text{at the endpoint}.
+\]
+Define $A_0^*=B_0^*=0$. Since $2x+(2q-1)\omega=\pi/2$, these expressions
+take a common form for $1\le j\le q$,
+\begin{equation}\label{eq:radii}
+ s_j=2x+(2j-1)\omega,\qquad
+ A_j^*=\frac{\sin s_j}{\sin\omega},\qquad
+ B_j^*=\frac{\cos\omega-\cos s_j}{\sin\omega}.
+\end{equation}
+The desired unnormalized weights are
+\begin{equation}\label{eq:weights}
+ f_j=\lambda_j(A_{j-1}^*+A_j^*),\qquad k_j=B_{j-1}^*+B_j^* .
+\end{equation}
+
+To see this directly, the right side of \eqref{eq:profile} is a
+quadratic form in the square roots of the scores with nonnegative
+coefficients. Replacing each $2uv$ by $u^2+v^2$ gives a diagonal form.
+Its coefficient on $u^2$ is half the partial derivative of the original
+form in $u$ at the all-ones vector. The maximizing lengths there are
+stationary, so we can differentiate the expression before maximizing
+while holding these lengths fixed. The two derivatives are $2f_j$ and
+$2k_j$. At unit scores every replacement is an equality, hence
+$\sum_j(f_j+k_j)=L_q$. This proves \eqref{eq:common} and the upper
+bound in Theorem~\ref{thm:sharp}.

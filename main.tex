@@ -1,0 +1,85 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,top=29mm,
+ headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,titlesec,caption}
+\definecolor{accent}{HTML}{00635F}
+\definecolor{ink}{HTML}{142A3B}
+\definecolor{muted}{HTML}{40596B}
+\usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=accent,
+ citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{bookmark}
+\input{authors}
+\newcommand{\PaperTitle}{Sharp Two-World One-Way-to-Hiding in the Quantum Random Oracle Model}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthorNames},pdfsubject={Reference-only extraction and quantum security proofs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Rea}{Re}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\paragraph}{0pt}{8pt plus 2pt minus 1pt}{.55em}
+\captionsetup{labelfont=bf,font=small,skip=6pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.15em}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Sharp Two-World One-Way-to-Hiding}
+\fancyhead[R]{\small\sffamily\color{muted}Preprint\enspace/\enspace v0.4}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{accent}\bfseries PREPRINT\quad\textbar\quad 23 DECEMBER 2026\quad\textbar\quad v0.4\par}
+\vspace{12pt}
+{\fontsize{22}{25}\selectfont\bfseries\color{ink}Sharp Two-World One-Way-to-Hiding\\
+in the Quantum Random Oracle Model\par}
+\vspace{8pt}
+{\large\PaperAuthors\par}
+\end{center}
+\begin{abstract}
+A quantum security reduction may be able to run a reference experiment
+while being unable to simulate either of two altered oracles. We
+determine the optimal linear loss for distinguishing the two alterations
+when they share a scored address set at each query layer. We optimize
+a scalar comparison implicit in Anthropic's note~103. The extractor
+uses one input, a common final test, at most $2q-1$ reference query
+layers, and no membership test. For $q$ block-preserving unitary layers
+we give an explicit distribution on forward and reflected address
+measurements. The raw acceptance gap is at most $L_q$ times the
+resulting hit probability, where $L_q/q^2$ tends to $16/\pi$.
+A family of real orthogonal matrices matches the coefficient for each
+fixed $q$ as the hit probability tends to zero. For standard XOR queries
+we prove a strict finite-$q$ improvement under a common branch budget.
+A separate estimate on
+two orthogonal directions gives a nonlinear bound and a one-sided
+comparison for rare events. We apply these results to fresh-label
+hiding with quantum advice, a paired Fujisaki--Okamoto experiment,
+and the replacement of independent random table entries.
+\end{abstract}
+\input{sections/intro}
+\input{sections/model}
+\input{sections/linear}
+\input{sections/sharpness}
+\input{sections/plane}
+\input{sections/advice}
+\input{sections/paired-fo}
+\input{sections/switching}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\input{references}
+\end{document}

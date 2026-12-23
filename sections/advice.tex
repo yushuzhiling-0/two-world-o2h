@@ -1,0 +1,152 @@
+\section{Quantum advice and fresh-label hiding}\label{sec:advice}
+
+Let a hidden classical vector $s=(s_i)_{i\in I}$ have law $\pi_s$.
+An observer has one advice register in state $\tau_s$. The probability
+of guessing one labeled coordinate is
+\begin{equation}\label{eq:guess}
+ g=\max_{\{L_{i,r}\}}\sum_s\pi_s\sum_i
+               \operatorname{Tr}(L_{i,s_i}\tau_s),
+\end{equation}
+where the maximum is over positive operator-valued measures (POVMs)
+on the advice, with outcomes $(i,r)$. This is the set-guessing
+formulation of \cite[Eq.~(11)]{agawa}. With a single label it is the
+usual guessing probability for a classical variable given a quantum
+system \cite{krs}. Without advice, uniform marginals on $N$ values give
+$g=1/N$ regardless of correlations among coordinates.
+
+In a common reference circuit independent of $s$ except for the advice,
+each fixed extraction branch induces a POVM on the advice. Assume one
+label and one salt per active address. If a hit means that these
+fields equal $(i,s_i)$, forgetting the other
+address fields gives a score at most $g$. With a common circuit this
+observation alone suffices to use Theorems~\ref{thm:sharp}
+and~\ref{thm:balanced}. The following example needs an additional
+argument because the two ideal implementations can differ internally.
+
+\subsection{The experiment}
+
+Use the hiding game of \cite[Thm.~4.4]{agawa}. The public random
+function $H$ takes addresses $(i,m,r)$ for a label, message and salt.
+One independent fair bit $b$ is used for every request. At a fresh label $i$ the
+observer chooses a pair of classical messages $(m_{i,0},m_{i,1})$
+adaptively and receives $H(i,m_{i,b},s_i)$. It can make at most $q$
+serial, single-address public quantum queries. There are no openings or other salt-dependent
+interfaces. The joint salt and advice system is independent of the
+random tables. All initial side information is included in $\tau_s$.
+The remaining initial workspace is in a fixed product state with the
+salt, advice, tables and bit. Repeated labels and excess requests cause a common rejection
+under a rule defined on every advice input. We include a fixed padding
+schedule for shorter runs.
+
+\begin{proposition}[Hiding with correlated salts]\label{prop:advice}
+For the two averaged accessible output states $\rho_0,\rho_1$ in this
+game and $q\ge1$,
+\[
+ \tfrac12\|\rho_0-\rho_1\|_1\le\Phi(C_q g).
+\]
+The centered bit-guessing advantage is at most $\Phi(C_qg)/2$.
+For $q=0$ the two states agree.
+\end{proposition}
+
+\begin{proof}
+Sample independent uniform tables $H_0(i,m,r)$ and $A(i,m)$. In both
+experiments answer requests with $A(i,m_{i,b})$. In the reference
+experiment the public table is $H_0$. In the real experiment replace
+its entries at $(i,m,s_i)$ by $A(i,m)$ for every $i,m$. For each fixed
+$s$ the resulting public table is uniform, and it has the required
+relation to all replies simultaneously. This is Agawa's row coupling.
+
+Retain coherent records of the table choices and the fair bit.
+The records controlling classical randomness are private, so tracing
+them out gives the prescribed mixture. In the reference experiment the
+row of $A$ for a fresh label is independent of the entire past, including
+the observer's system and message choice. The tag is therefore uniform
+for either bit. Applying this argument at each request proves equality
+of the two visible reference channels for \emph{every} advice input.
+This step averages the private table. Conditioning on that table at
+this point could destroy the channel equality.
+
+Fix a binary test on the visible output and let $\mathcal M$ be the
+error projection pulled back through the reference circuit, including
+the comparison with $b$. Let $J$ be the isometry embedding an arbitrary
+advice state into the initial workspace with the independent records.
+The reference error probability is $1/2$ for every input. Polarization
+gives
+\[
+ J^\dagger\mathcal M J=\tfrac12 I,\qquad
+ J'=(2\mathcal M-I)J,\qquad J^\dagger J'=0,\qquad {J'}^\dagger J'=I .
+\]
+Thus $T_{\alpha,\beta}=\alpha J+\beta J'$ is an isometry independent
+of the salt for $|\alpha|^2+|\beta|^2=1$.
+
+For the prefix $V_j$ just before a public query let $\Pi_{i,r}$ project
+onto addresses with label $i$ and salt $r$, summing over messages.
+The operators
+\[
+ L_{i,r}=T_{\alpha,\beta}^\dagger V_j^\dagger\Pi_{i,r}V_jT_{\alpha,\beta}
+\]
+form a POVM on the advice after assigning any inactive outcomes to
+arbitrary guesses. Use separate private labels for the salts and let
+$\Omega=\sum_s\sqrt{\pi_s}\,|s\rangle|\psi_s\rangle$, where
+$|\psi_s\rangle$ purifies $\tau_s$. All isometries act trivially on
+these private registers. Set $\nu=J\Omega$ and $\zeta=J'\Omega$.
+With $\mathcal E_j$ the pulled-back projection onto the full salt rows
+controlled by the private labels, we have
+\[
+ \|\mathcal E_j(\alpha\nu+\beta\zeta)\|^2
+ \le\sum_s\pi_s\sum_i\operatorname{Tr}(L_{i,s_i}\tau_s)\le g .
+\]
+This proves \eqref{eq:compression} on the whole plane. No separate
+orthogonality of the projected vectors is required.
+
+The reference error probability is $1/2$ and
+$\sqrt2\,\mathcal M\nu=(\nu+\zeta)/\sqrt2$.
+Equation~\eqref{eq:onesided} at $\theta=\pi/4$ gives a real error
+probability of at least $\tfrac12[1-C_qg/2]_+^2$ for either orientation.
+Maximizing over visible tests proves the trace-distance bound. Without
+public queries the row coupling gives identical visible distributions.
+\end{proof}
+
+Agawa's two-world bound in this game is $\min\{1,8q^2g\}$
+\cite[Eq.~(17)]{agawa}. Here the proof relies on a channel identity
+after averaging. The internally controlled response $A(i,m_{i,b})$
+depends on the bit. Equality of the visible channels alone does not
+identify two copies of a common reference evolution as required in
+Section~\ref{sec:upper}. We therefore use $C_q$ in this application.
+
+\subsection{A single altered world}
+
+A short angle argument also refines the clipping of the one-world
+bound in \cite[Thm.~3.1]{agawa}. Assume a reference independent of the
+hidden data except for advice. Let $g_j$ bound the optimal probability
+of reporting a scored address from that advice at layer $j$. Take
+$a_j=\arcsin\sqrt{g_j}$ and $s_j=\sum_{i\le j}a_i$. The trace distance
+between the averaged reference and altered outputs is at most
+\begin{equation}\label{eq:angleclip}
+ \sin^2\!\left(\min\{\pi/2,2s_q\}\right).
+\end{equation}
+
+To see this, work in the direct sum over hidden data with input $v$ and
+choose a visible test $M$ pulled back to reference coordinates, oriented
+to have higher reference acceptance. We have $\|E_jv\|\le\sqrt{g_j}$
+and $\|E_jMv\|\le\sqrt{g_j}$. The latter is the unnormalized success
+branch obtained by testing the reference output and reversing to the
+address measurement. Failures can be assigned arbitrary guesses. Both
+procedures induce measurements on the advice.
+
+It suffices to consider $s_q\le\pi/4$. On the unit sphere with real
+inner product $\Rea\langle\cdot,\cdot\rangle$, the angle between $v$
+and $U_jv$ is at most $2a_j$, since their distance is at most
+$2\|E_jv\|$. By the triangle inequality and invariance under unitaries,
+the angle from $v$ to $K_{j-1}v$ is at most $2s_{j-1}$. The angle of a
+unit vector $z$ to the kernel of $E_j$ is $\arcsin\|E_jz\|$. Hence
+$\|E_jK_{j-1}v\|\le\sin(a_j+2s_{j-1})$. Telescoping the displacement,
+\[
+ r=\Rea\langle Mv,(I-K_q)v\rangle
+ \le\sum_j 2\sin a_j\sin(a_j+2s_{j-1})
+ =1-\cos(2s_q).
+\]
+The acceptance decrease is $2r-\|M(I-K_q)v\|^2\le2r-r^2$
+by Cauchy--Schwarz. The latter function increases up to $r=1$.
+This proves \eqref{eq:angleclip} and retains the leading term
+$4q^2g$ for a common small budget $g$ at fixed $q$.

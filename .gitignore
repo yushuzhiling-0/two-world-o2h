@@ -1,0 +1,15 @@
+# Local TeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+/main.pdf
+/build/
+
+# Local Python files
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,172 @@
+\section{The paired Fujisaki--Okamoto transform}\label{sec:fo}
+
+Agawa's proof uses two comparisons with a common reference to remove
+non-target correctness tests \cite[Eq.~(36)]{agawa}. The target step
+also admits a two-world comparison. We treat the two steps separately
+because only the second reference circuit must run inside a CPA reduction.
+For this section and the next, write
+\[
+ B_q(z)=\min\{L_q z,\Phi(C_q z)\}.
+\]
+Whenever each fixed forward and reflected branch has expected hit
+probability at most $z$, the raw gap is at most $B_q(z)$. Indeed, apply
+\eqref{eq:common} and \eqref{eq:balanced} separately, average the absolute
+conditional gaps and use concavity of $\Phi$ for the latter. Each set of
+normalized branch weights sums to one.
+
+\paragraph{Experiment.}
+Section~15 of \cite{clock} also applies the sampler without membership
+tests to a Fujisaki--Okamoto transform. It uses separate oracles
+$G(m),H(m,c)$ and measures a raw acceptance gap. For the comparisons
+below we keep the paired interface and centered convention of Agawa.
+We use the single-target model of \cite[Sec.~6]{agawa}. A public random
+function $O(x)=(r_x,h_x)$ supplies encryption coins and a key via paired
+XOR queries. The encryption scheme is independent of $O$ and has
+deterministic decryption. For an honest key pair write
+$c_x=E(pk,x;r_x)$ and call $x$ valid if $D(sk,c_x)=x$. On ciphertext $c$,
+decapsulation returns $h_y$ if $y=D(sk,c)$ is a message and $c_y=c$,
+and returns an independently keyed rejection PRF value otherwise.
+Write $M=2^m$ for the message count, $m\ge1$, and set
+\[
+ \delta_{pk,sk}=\max_x\Pr_{r}[D(sk,E(pk,x;r))\ne x],
+ \qquad \delta=\mathbb E_{pk,sk}\delta_{pk,sk}.
+\]
+The challenge consists of $c^*=c_{x^*}$ for a uniform message $x^*$,
+and either $h_{x^*}$ or an independent uniform key, selected by a fair
+bit $b$ (the real key for $b=0$). There are $q\ge1$ serial public query
+slots, excluding internal calls. Decapsulation is
+classical, with $c^*$ forbidden after challenge delivery. Up to
+$d_{\rm pre}$ decapsulations may precede delivery in the two-phase game.
+
+\begin{proposition}\label{prop:fo}
+Assume the CPA circuit class supports the coherent reference
+simulations and their inverses at the costs stated below, including
+the common test and retained classical records \cite[Cor.~9.2]{agawa}.
+Let $p_{\rm PRF}$ bound the raw probability gap for replacing the
+rejection PRF in the original experiment. Measure CPA and CCA advantage by
+$|\Pr[\mathrm{correct}]-1/2|$. Let $a_{\rm rev}$ bound the CPA advantages
+of all fixed reference extraction branches below, using the output-zero
+test, and put $\widehat h=\min\{1,2a_{\rm rev}+1/M\}$.
+With only postchallenge decapsulation,
+\begin{equation}\label{eq:fo-post}
+ \mathrm{Adv}_{\rm CCA}\le p_{\rm PRF}+B_q(\delta)
+                 +\tfrac12 B_q(\widehat h).
+\end{equation}
+In the two-phase game,
+\begin{equation}\label{eq:fo-pre}
+ \mathrm{Adv}_{\rm CCA}\le p_{\rm PRF}+B_q(\delta)
+ +\frac{C_q\widehat h}{2}
+ +\frac{(\sqrt{2}-1/2)d_{\rm pre}+2q\sqrt{2d_{\rm pre}}}{M}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Coupling.}
+After PRF substitution use Agawa's joint coupling
+\cite[Lem.~7.1]{agawa}. Sample independent uniform keys $K_0,K_1$ and
+an independent uniform function $F$ on ciphertexts. Give out $K_0$ as
+the test key and set $h_{x^*}=K_b$. For each other message set
+$h_x=F(c_x)$ when valid and use an independent key otherwise.
+The random rejection function equals $F$ outside the set of valid
+ciphertexts and takes fresh independent values on that set. Distinct
+valid messages have distinct ciphertexts. Conditional on the key pair,
+target and coins, the vector of public oracle keys and rejection values
+uses each coordinate of $F$ at most once and thus has the required product
+law. Decapsulation returns $F(c)$ except
+before delivery on $c=c^*$ with a valid target, when it returns $K_b$.
+
+\emph{Correctness.}
+Patch all non-target key components to $F(c_x)$, keeping the coupled
+decapsulation map. For each non-target message independently sample
+one coin string uniformly from each of its valid and invalid classes,
+using a dummy for any empty class. An independent flag selects the
+invalid representative with probability equal to the invalid fraction.
+This gives uniform coins. Fix the key pair, target and target coins,
+$b,K_0,K_1,F$, auxiliary keys and representatives, leaving the flags
+random. The reference takes the valid representative and its $F$ value
+at each non-target address. All three circuits share the target entry
+and decapsulation rule. Both changes are supported on the flagged
+addresses, even if a dummy valid representative was necessary.
+Each reference branch is independent of the flags, so its conditional
+hit probability is at most $\delta_{pk,sk}$. Averaging gives a cost
+$B_q(\delta)$ for the success event. This statistical step alone replaces
+$8q^2\delta$ in \cite[Eqs.~(39)--(41), (51)]{agawa}.
+
+\emph{Target.}
+Use independent uniform tables $R,F$ in the reference experiment $B$
+of \cite[Eq.~(21)]{agawa}. Its public oracle returns
+$(R(x),F(E(pk,x;R(x))))$. It answers decapsulations by $F$ and delivers
+$(c^*,K_0)$ at the prescribed boundary, using independent challenge
+coins $r^*$. Let $A_b$ override the public entry at $x^*$ by
+$(r^*,K_b)$, still answering by $F$. In the postchallenge game these are
+the two patched worlds. Compare them on output zero, scoring the active
+singleton $x^*$ in $B$. For fixed $b$, Agawa's correctness predicate
+$\mathbf{1}[\hat b=b]$ is the output-zero test or its complement.
+Complementing the test changes the reflection only by a global sign.
+
+For each fixed branch submit independent uniform CPA messages $x_0,x_1$,
+use the returned ciphertext as $c^*$ and keep both messages outside the
+simulation, withholding $c^*$ until requested. Guess zero exactly when
+the measured active address equals $x_0$. For CPA bit zero, the equality
+probability is the reference hit probability. For bit one, $x_0$ is independent of the
+measurement, giving probability at most $1/M$. Hence each average hit
+probability is at most $\widehat h$. For distinct CPA messages only
+this decoy term changes to $1/(M-1)$. The raw gap between $A_0,A_1$
+is at most $B_q(\widehat h)$. Halving it gives \eqref{eq:fo-post},
+replacing $4q^2(2a_{\rm rev}+1/M)$ in \cite[Eq.~(40)]{agawa}
+by $B_q(\widehat h)/2$.
+
+\emph{Prechallenge records.}
+Let $e$ mean that a prechallenge decapsulation submitted $c^*$ and the
+target is valid. This is an analysis event. The reduction tests only the
+output bit. Write $e_B,e_A$ for its probabilities in $B$ and the uniform
+mixture of $A_0,A_1$. In $B$ the prechallenge record is independent of
+the target and its coins given the keys and reference tables. Each recorded
+ciphertext has at most one valid owner, so $e_B\le d_{\rm pre}/M$.
+For the event alone, freeze each branch at its challenge request and
+pad with identities. In a telescoping expansion with reference prefixes,
+every active slot has expected target mass at most $1/M$. Each replacement
+therefore costs at most $2/\sqrt M$ in the direct-sum vector norm.
+Projecting onto $e$ gives $\sqrt{e_A}\le\sqrt{e_B}+2q/\sqrt M$.
+
+Choose the output orientation giving nonnegative patched bias. Couple the
+classical records until the first exception. The patched error probability
+is at least the probability of error and $\neg e$ under $A$. In reference
+coordinates let $v$ include both branches and the proof randomness,
+$P$ be the error projection and $\Pi$ the commuting record projection
+for $e$. Put $w=(2P-I)v$, $d=(K-I)v$ for the override evolution $K$,
+and $u=\Pi(v+w)$. In $B$ the bit is independent of the record and output,
+so $\|u\|^2=2e_B$ and $\operatorname{Re}\langle u,v\rangle=e_B$.
+In \eqref{eq:linearized} the displacement is $-d$, and each
+branch score for the error test is bounded by $\widehat h$ after
+averaging. Expanding the squared norm and discarding the nonnegative
+quadratic term in the error probability gives
+\[
+\begin{aligned}
+ \tfrac12-\|(I-\Pi)P(v+d)\|^2
+ &\le e_B/2-\operatorname{Re}\langle v+w,d\rangle
+                    +\operatorname{Re}\langle u,d\rangle\\
+ &\le C_q\widehat h/2-e_B/2+\sqrt{2e_B e_A}.
+\end{aligned}
+\]
+Here $\operatorname{Re}\langle u,v+d\rangle\le
+\|u\|\,\|\Pi(v+d)\|=\sqrt{2e_Be_A}$. Substituting the two event bounds
+proves \eqref{eq:fo-pre}.
+\end{proof}
+
+\paragraph{Resources.}
+Each branch uses one admissible input and at most $Q=2q-1$ reference
+layers. It retains the classical interfaces' dilations and reverses only
+the simulated circuit. For $D_{\rm sim}$ padded decapsulation slots
+per run, native controlled XOR costs at most $2Q$ evaluations of $R$ and
+$Q+2D_{\rm sim}$ of $F$. Each public layer also computes and
+uncomputes the encryption. Independent seeds of respective independence
+orders $4Q$ and $2Q+4D_{\rm sim}$, reused on reversal, suffice for averaged scores
+\cite[Sec.~10.5]{agawa}. Charge any scratch uncomputation at its actual
+cost. Branch weights enter only in the analysis. The alternative using
+\cite[Eq.~(41)]{agawa} with the improved correctness term retains the
+original event of any prechallenge query of $c^*$, its separate
+$\delta+d_{\rm pre}/M$ allowance, and its own CPA budgets for the two
+transcript predicates. That event includes invalid targets.
+The two-phase estimates need separate comparisons at the actual
+budgets, since the cross term in \eqref{eq:fo-pre} can be significant.

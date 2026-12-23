@@ -1,0 +1,87 @@
+\section{Introduction}
+
+A security reduction can often simulate an oracle experiment after the
+secret-dependent entries have been removed. A quantum algorithm may
+distinguish two ways of filling in those entries. How much of this
+distinguishing gap can the reduction recover by running only the
+simulation and returning one query address?
+
+The one-way-to-hiding (O2H) method relates a change in an output
+probability to the chance of finding where an oracle changed
+\cite{unruh,ahu}. The precise extraction experiment matters. In
+Agawa's reference-only model \cite[Def.~2.1 and Thm.~2.2]{agawa}, the
+reduction has one input, reversible access to a reference computation,
+and a coherent final test. It can sample an address on the way forward
+or reflect the output and sample on the way back. An external verifier
+scores the address. For a comparison of the reference with one altered
+world, the raw gap is at most $4q^2g$ when each of these branches has
+hit probability at most $g$.
+
+Suppose both worlds differ from a third, simulatable reference on the
+same hidden set of addresses. This three-oracle experiment appears for
+XOR queries in Anthropic's note~103 \cite[Secs.~9 and 12]{clock}.
+Its Corollary~12.5 gives $8dQ P_{\rm guess}$ for a uniform
+forward--backward sampler using no membership queries, with $Q$ total
+queries in depth $d$. For serial queries $d=Q=q$, this implies $8q^2g$
+under a common branch budget $g$. Two applications of Agawa's theorem
+give the same coefficient. Proposition~12.6 of the note gives a lower
+example approaching $4dQ$ times the hit probability, with the reference
+equal to one world.
+
+The proof of Lemma~12.3 of the note already couples the half-sum and
+half-difference of two paths. It bounds their terminal cross term and
+then estimates a scalar recursion. How much is lost in that last step?
+We solve the scalar optimization and determine whether the maximizing
+lengths can be realized by two evolutions with a common test.
+
+\paragraph{Results.}
+We determine the smallest uniform linear coefficient $L_q$ in this
+shared-reference model. For $q$ query layers and a raw acceptance gap
+$D$, we give explicit probabilities for choosing one of the $2q$
+reference branches. If the resulting hit probability is $h_L$, then
+\[
+ D\le L_q h_L,\qquad L_q<\frac{16}{\pi}q^2,\qquad
+ \lim_{q\to\infty}\frac{L_q}{q^2}=\frac{16}{\pi}.
+\]
+The finite-$q$ coefficient is specified by a single scalar equation.
+A family of real orthogonal matrices attains its first-order term for
+every fixed $q$. The hidden label is independent of all reference data,
+so even an unrestricted procedure given only those data cannot improve
+on the common hit probability. The family allows a different response
+rotation at each layer. For standard XOR queries the first layer
+imposes an additional constraint. Section~\ref{sec:xor} shows that it
+strictly lowers the coefficient at each fixed $q$ under a common branch
+budget. The size of the resulting improvement can depend on $q$.
+
+A second argument controls the component of the displacement along the
+reference and the component orthogonal to it. This gives a nonlinear
+bound that can be smaller for appreciable hit probabilities. It also
+gives a one-sided estimate for rare events. The orthogonal argument
+extends to an advice register through a bound on an entire
+two-dimensional subspace. We use it for hiding with correlated salts.
+For the paired Fujisaki--Okamoto experiment we apply the two comparisons
+separately to the correctness step and the challenge step, retaining the
+cost of exceptional prechallenge records. We also derive bounds for
+switching independent random tables and for a fixed blinding rate.
+
+\paragraph{Access and previous work.}
+Measure--rewind--measure \cite{mrm} and measure--rewind--extract
+\cite{mre} illustrate how reversing a computation can recover information
+missed by a forward measurement. Extract--amplify--measure \cite{eam}
+provides a single-sided procedure with a changed-set test.
+The coherent clock construction in Anthropic's note~103 \cite{clock}
+uses a membership test and gives a constant-loss flag. Its
+address-output variant has a different guarantee. The direct comparison
+in this paper is with the fixed-order sampler of its Section~12.
+
+We use Agawa's reflected branch, including its query accounting.
+Agawa also gives an averaged perturbation argument
+\cite[Lem.~8.1]{agawa}. For independent sparse changes, such bounds
+already give linear dependence on the marking probability. Our question
+concerns the coefficient when both evolutions have to use a common
+address decomposition and final test. The two applications closest to
+this question are the salted hiding game and the paired transform of
+\cite[Thm.~4.4 and Cor.~9.2]{agawa}. The general modular analysis of the
+Fujisaki--Okamoto transform \cite{hhk} covers a broader range of
+constructions. We state the particular game used here in
+Section~\ref{sec:fo}.

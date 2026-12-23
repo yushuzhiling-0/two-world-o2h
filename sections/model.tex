@@ -1,0 +1,131 @@
+\section{The shared-reference experiment}\label{sec:model}
+
+All spaces are finite dimensional. Write $\Rea\langle u,v\rangle$ for
+the real part of an inner product, and $[z]_+=\max\{z,0\}$. For a fixed
+binary test let $D$ be the absolute difference of acceptance
+probabilities. With equally likely worlds, the best orientation of that
+test succeeds with probability $(1+D)/2$. Thus the centered guessing
+advantage is $D/2$. Maximizing the raw gap over tests on specified
+output registers gives their trace distance $\tfrac12\|\rho_+-\rho_-\|_1$.
+
+\subsection{What the extractor sees}
+
+Fix a reference circuit and two altered circuits indexed by
+$\sigma\in\{+,-\}$. They share an input, interleaving operations, and a
+final binary test. There are $q\ge1$ query layers. At layer $j$, each
+of the three query unitaries $Q_j^0,Q_j^+,Q_j^-$ preserves the same
+orthogonal address decomposition $\{P_{j,x}\}_x$. The verifier specifies
+a set $H_j$ of scored addresses. Write $P_j=\sum_{x\in H_j}P_{j,x}$.
+Both altered queries agree with the reference outside $P_j$. One may
+use the union of the two change sets, in which case this union also
+defines the score. A parallel layer can use a tuple as its address.
+An inactive query can be padded with an unscored identity block.
+
+The extractor receives one input and may use the coherent reference
+circuit, its inverse gates and the final test. It reports one pair
+$(j,x)$. The verifier scores the event $x\in H_j$. The extractor
+receives neither altered query nor access to the verifier's predicate.
+The input may contain quantum side information. We purify it privately,
+keep all environments of common channels, and implement the test by a
+projection on an enlarged output space. The extractor must be able to
+reverse the simulated gates, including these dilations. It never acts
+on the private purification or inverts input preparation.
+
+For now fix all classical background data. Denote the initial unit
+vector by $v$, the reference prefix just before layer $j$ by $V_j$,
+and the full reference unitary by $T$. Pull the final projection
+$M_{\rm out}$ back to the input and define
+\[
+ M=T^\dagger M_{\rm out}T,\qquad S=2M-I,\qquad w=Sv,\qquad
+ E_j=V_j^\dagger P_j V_j .
+\]
+In reference coordinates the relative unitaries and their products are
+\begin{equation}\label{eq:support}
+ U_j^\sigma=V_j^\dagger (Q_j^0)^\dagger Q_j^\sigma V_j,\qquad
+ K_j^\sigma=U_j^\sigma K_{j-1}^\sigma,\qquad K_0^\sigma=I,\qquad
+ U_j^\sigma-I=E_j(U_j^\sigma-I)E_j .
+\end{equation}
+The last identity follows from block preservation and agreement on the
+complement. Inserting successive reference prefixes shows that the
+altered output is $TK_q^\sigma v$. Thus
+\[
+ D=\left|\|MK_q^+v\|^2-\|MK_q^-v\|^2\right|.
+\]
+
+\paragraph{The two measurements at time $j$.}
+Let
+\begin{equation}\label{eq:hits}
+ p_j=\|E_jv\|^2,\qquad t_j=\|E_jw\|^2 .
+\end{equation}
+The forward branch measures the address after $V_j$, at cost $j-1$
+layers. For the reflected branch write $T=W_j Q_j^0 V_j$ and
+$Z=2M_{\rm out}-I$. Run $T$, apply $Z$, reverse $W_j$, and measure
+the address. Indeed,
+\[
+ \sqrt{t_j}=\|P_j(Q_j^0)^\dagger W_j^\dagger ZTv\|
+            =\|P_jW_j^\dagger ZTv\|
+\]
+by commutation. This branch costs $2q-j$ layers, as in
+\cite[proof of Thm.~2.2, Fig.~2]{agawa}. Neither measurement requires constructing $P_j$.
+The address measurement uses the full decomposition, and the verifier
+later decides whether it counts.
+
+\subsection{The coefficient}
+
+Let $\omega\in(0,\pi/2)$ and $x$ solve
+\begin{equation}\label{eq:angle}
+ x=\arcsin\left(\frac{\sin\omega}{2}\right),\qquad
+ x+(q-\tfrac12)\omega=\frac{\pi}{4}.
+\end{equation}
+The left side of the second equation increases continuously from zero
+to a value above $\pi/4$. Define
+\begin{equation}\label{eq:constants}
+ L_q=\cot x+(4q-2)\cot\omega,\qquad C_q=2q\cot\frac{\pi}{8q}.
+\end{equation}
+
+\begin{theorem}[Sharp linear loss]\label{thm:sharp}
+There are positive weights $f_j,k_j$ depending only on $q$, given in
+\eqref{eq:weights}, whose sum over all branches is $L_q$. With
+$h_L=L_q^{-1}\sum_{j=1}^q(f_jp_j+k_jt_j)$,
+\begin{equation}\label{eq:common}
+ D\le L_qh_L=\sum_{j=1}^q(f_jp_j+k_jt_j).
+\end{equation}
+In particular, if each branch has expected score at most $g$, the raw
+gap of the averaged experiments is at most $L_qg$. For fixed $q$, the
+supremum of the ratio of this gap to $g$, over all such experiments
+and all admissible $g>0$, is $L_q$, even with $g$ an
+upper bound on the success of every reference-only procedure returning
+one pair. Moreover,
+\[
+ L_q<C_q<\frac{16}{\pi}q^2,\qquad
+ \lim_{q\to\infty} L_q/q^2=16/\pi .
+\]
+\end{theorem}
+
+For random data, apply the pointwise inequality before averaging. The
+absolute difference of averages is at most the average absolute
+difference. A fixed branch runs on the supplied input and reference
+without the hidden data used to analyze it. No pointwise bound on its
+conditional score is required. One can interpret the weights as a
+random choice of branch or bound each deterministic branch at its
+own cost. The second interpretation avoids sampling real-valued
+probabilities in a circuit.
+
+\begin{table}[tb]
+\centering
+\caption{Losses divided by $q^2$. The final column evaluates the family
+of Section~\ref{sec:sharpness} at $g=2^{-44}$. The two independent
+one-world comparisons give $8$ in these units.}\label{tab:values}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & $L_q/q^2$ & $C_q/q^2$ & $D/(q^2g)$\\
+\midrule
+1   & 4.403669475 & 4.828427125 & 4.403669475\\
+2   & 4.877775383 & 5.027339492 & 4.877775383\\
+4   & 5.033482064 & 5.076585194 & 5.033482064\\
+16  & 5.088962785 & 5.091935484 & 5.088962785\\
+128 & 5.092894450 & 5.092942200 & 5.092894442\\
+\bottomrule
+\end{tabular}
+\end{table}
